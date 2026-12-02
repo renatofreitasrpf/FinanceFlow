@@ -28,7 +28,7 @@ deployment > Source > GitHub Actions**.
 
 Depois que o workflow terminar com sucesso, o site estara disponivel em:
 
-https://renatofreitasrpf.github.io/FinanceFlow-BETA/
+https://renatofreitasrpf.github.io/FinanceFlow/
 
 O projeto usa o armazenamento local do navegador; os dados nao sao sincronizados
 entre dispositivos ou usuarios.
