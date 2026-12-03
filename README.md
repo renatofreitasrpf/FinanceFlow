@@ -10,6 +10,14 @@ TypeScript e Vite.
 
 **Demo:** https://renatofreitasrpf.github.io/FinanceFlow/
 
+## Interface
+
+![Dashboard do FinanceFlow](docs/financeflow-dashboard.png)
+
+O dashboard apresenta saldo, receitas, despesas, fluxo financeiro e
+transações recentes. Nesta demonstração, o estado inicial usa dados vazios;
+ao cadastrar movimentações, os indicadores e gráficos são atualizados.
+
 ## Funcionalidades
 
 - Registro de receitas e despesas.
