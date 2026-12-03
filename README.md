@@ -1,5 +1,10 @@
 # FinanceFlow
 
+[![Deploy to GitHub Pages](https://github.com/renatofreitasrpf/FinanceFlow/actions/workflows/deploy.yml/badge.svg)](https://github.com/renatofreitasrpf/FinanceFlow/actions/workflows/deploy.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![React](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6.svg)](https://www.typescriptlang.org/)
+
 Aplicação web para controle de finanças pessoais, desenvolvida com React,
 TypeScript e Vite.
 
@@ -38,6 +43,19 @@ TypeScript e Vite.
 - `src/types`: contratos de dados da aplicação.
 - `src/data`: dados iniciais.
 
+```mermaid
+flowchart LR
+  UI[Páginas e componentes] --> Hooks[Hooks da aplicação]
+  Hooks --> Services[Serviços e LocalStorage]
+  Hooks --> Utils[Cálculos e filtros]
+  Utils --> Tests[Testes Vitest]
+```
+
+Os componentes apresentam os dados e acionam hooks responsáveis pelas
+operações de criação, edição e exclusão. Os serviços persistem as informações
+no `localStorage`, enquanto utilitários concentram cálculos financeiros,
+transformações de período e recorrências.
+
 ## Desenvolvimento local
 
 Requisitos: Node.js 22.
@@ -52,9 +70,21 @@ npm run dev
 ```bash
 npm run lint
 npm test
+npm run test:coverage
 npm run build
 npm run format:check
 ```
+
+## Cobertura atual
+
+Cobertura gerada pelos testes Vitest:
+
+| Métrica | Cobertura |
+| --- | ---: |
+| Statements | 93,02% |
+| Branches | 82,45% |
+| Functions | 100% |
+| Lines | 97,5% |
 
 ## Publicação no GitHub Pages
 
