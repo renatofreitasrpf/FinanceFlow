@@ -19,6 +19,11 @@ function App() {
   const [profileName, setProfileName] = useState(
     () => localStorage.getItem('financeflow.profile') ?? 'Renato Freitas',
   )
+  const [searchRequest, setSearchRequest] = useState({ term: '', id: 0 })
+
+  function searchTransactions(term: string) {
+    setSearchRequest((current) => ({ term, id: current.id + 1 }))
+  }
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -30,7 +35,14 @@ function App() {
   }, [profileName])
 
   function renderPage() {
-    if (page === 'transactions') return <Transactions period={period} onPeriodChange={setPeriod} />
+    if (page === 'transactions')
+      return (
+        <Transactions
+          period={period}
+          onPeriodChange={setPeriod}
+          searchRequest={searchRequest}
+        />
+      )
     if (page === 'categories') return <Categories />
     if (page === 'reports') return <Reports period={period} onPeriodChange={setPeriod} />
     if (page === 'accounts') return <Accounts />
@@ -43,6 +55,7 @@ function App() {
     <MainLayout
       activePage={page}
       onNavigate={setPage}
+      onSearch={searchTransactions}
       theme={theme}
       onThemeChange={setTheme}
       profileName={profileName}

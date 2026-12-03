@@ -7,6 +7,7 @@ type MainLayoutProps = {
   children: ReactNode
   activePage: Page
   onNavigate: (page: Page) => void
+  onSearch: (term: string) => void
   theme: 'light' | 'dark'
   onThemeChange: (theme: 'light' | 'dark') => void
   profileName: string
@@ -17,6 +18,7 @@ export function MainLayout({
   children,
   activePage,
   onNavigate,
+  onSearch,
   theme,
   onThemeChange,
   profileName,
@@ -52,6 +54,10 @@ export function MainLayout({
         <Header
           onNewTransaction={() => navigate('transactions')}
           onMenuToggle={() => setIsMobileMenuOpen((open) => !open)}
+          onSearch={(term) => {
+            onSearch(term)
+            navigate('transactions')
+          }}
         />
         <main className="main-content">{children}</main>
       </div>
