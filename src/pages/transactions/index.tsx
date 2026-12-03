@@ -1,8 +1,9 @@
-import { useState, type ChangeEvent } from 'react'
+import { useEffect, useState, type ChangeEvent } from 'react'
 import { useTransactions } from '../../hooks/useTransactions'
 import type { Transaction } from '../../types/transaction'
 import { TransactionForm } from './components/transactionForm'
 import { filterTransactionsByMonth } from '../../utils/calculations'
+import { matchesSearch } from '../../utils/filters'
 import { useCategories } from '../../hooks/useCategories'
 import { PageContainer } from '../../components/layout/page-container'
 import { Button } from '../../components/ui/botoes'
@@ -15,23 +16,43 @@ import type { RecurrenceFrequency } from '../../types/recurringTransaction'
 export default function Transactions({
   period,
   onPeriodChange,
+  searchRequest,
 }: {
   period: string
   onPeriodChange: (period: string) => void
+  searchRequest: { term: string; id: number }
 }) {
   const { transactions, addTransaction, updateTransaction, deleteTransaction } = useTransactions()
   const { addRecurringTransaction } = useRecurringTransactions()
   const { categories } = useCategories()
   const [search, setSearch] = useState('')
+  const [isAllPeriods, setIsAllPeriods] = useState(false)
   const [category, setCategory] = useState('Todas')
   const [editing, setEditing] = useState<Transaction | null>(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
 
-  const filteredTransactions = filterTransactionsByMonth(transactions, period).filter((transaction) => {
-    const matchesSearch = transaction.name.toLowerCase().includes(search.toLowerCase())
+  useEffect(() => {
+    if (!searchRequest.id) return
+    setSearch(searchRequest.term)
+    setIsAllPeriods(true)
+  }, [searchRequest])
+
+  const visibleTransactions = filterTransactionsByMonth(transactions, isAllPeriods ? '' : period)
+
+  const filteredTransactions = visibleTransactions.filter((transaction) => {
     const matchesCategory = category === 'Todas' || transaction.category === category
-    return matchesSearch && matchesCategory
+    return matchesSearch(transaction, search) && matchesCategory
   })
+
+  function changeSearch(value: string) {
+    setSearch(value)
+    if (!value.trim()) setIsAllPeriods(false)
+  }
+
+  function changePeriod(value: string) {
+    setIsAllPeriods(false)
+    onPeriodChange(value)
+  }
 
   function openNewTransaction() {
     setEditing(null)
@@ -132,13 +153,21 @@ export default function Transactions({
 
       <TransactionFilters
         search={search}
-        onSearchChange={setSearch}
+        onSearchChange={changeSearch}
         category={category}
         onCategoryChange={setCategory}
         categories={categories}
         period={period}
-        onPeriodChange={onPeriodChange}
+        onPeriodChange={changePeriod}
       />
+      {isAllPeriods && (
+        <p className="scope-notice">
+          Buscando em todos os periodos.
+          <button type="button" onClick={() => setIsAllPeriods(false)}>
+            Limitar ao mes selecionado
+          </button>
+        </p>
+      )}
       <TransactionList
         transactions={filteredTransactions}
         onEdit={openEditTransaction}

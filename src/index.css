@@ -38,6 +38,9 @@ button { font: inherit; }
 .topbar-actions { display: flex; align-items: center; gap: 8px; }
 .icon-button, .mobile-menu { width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: #68756e; cursor: pointer; }
 .icon-button svg, .mobile-menu svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.header-search { height: 40px; display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 10px; background: #fff; padding: 0 10px; }
+.header-search svg { width: 17px; height: 17px; fill: none; stroke: #96a198; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.header-search input { width: 170px; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 12px; }
 .notification-button { position: relative; }
 .notification-dot { position: absolute; width: 7px; height: 7px; right: 8px; top: 7px; border: 2px solid #fff; border-radius: 50%; background: #ef8a66; }
 .add-button { height: 42px; display: flex; align-items: center; gap: 8px; border: 0; border-radius: 9px; background: var(--green); color: #fff; padding: 0 16px; margin-left: 8px; cursor: pointer; font-size: 13px; font-weight: 750; box-shadow: 0 6px 14px rgba(22,131,79,.16); }
@@ -113,6 +116,8 @@ button { font: inherit; }
 .search-field input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 12px; }
 .filter-button { height: 42px; border: 1px solid var(--border); border-radius: 9px; background: #fff; color: #657269; padding: 0 12px; cursor: pointer; font-size: 12px; }
 .filter-button span { margin-left: 8px; }
+.scope-notice { display: flex; align-items: center; gap: 8px; margin: -6px 0 14px; color: #657269; font-size: 12px; }
+.scope-notice button { border: 0; background: transparent; color: var(--green); font: inherit; font-weight: 750; text-decoration: underline; cursor: pointer; }
 .table-panel { overflow: hidden; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
 .table-header, .table-row { display: grid; grid-template-columns: 2fr 1fr 1fr .8fr .9fr; align-items: center; column-gap: 16px; }
 .table-header { height: 46px; border-bottom: 1px solid var(--border); color: #96a198; padding: 0 18px; font-size: 10px; font-weight: 700; text-transform: uppercase; }
@@ -273,11 +278,13 @@ button { font: inherit; }
 :root[data-theme='dark'] .transaction-form label input,
 :root[data-theme='dark'] .transaction-form label select { color: #edf4ef; }
 :root[data-theme='dark'] .nav-item.active { background: #244333; }
+:root[data-theme='dark'] .scope-notice { color: #9db2a5; }
 :root[data-theme='dark'] .period-select,
 :root[data-theme='dark'] .budget-progress-track,
 :root[data-theme='dark'] .savings-goal-progress-track,
 :root[data-theme='dark'] .filter-button,
 :root[data-theme='dark'] .search-field,
+:root[data-theme='dark'] .header-search,
 :root[data-theme='dark'] .profile-popover input,
 :root[data-theme='dark'] .category-form label input,
 :root[data-theme='dark'] .category-form label select { background: #1b2a21; }
@@ -309,6 +316,8 @@ button { font: inherit; }
   .mobile-menu-backdrop { position: fixed; z-index: 80; inset: 0; display: block; border: 0; background: rgba(23,35,29,.25); }
   .topbar { height: 64px; justify-content: space-between; padding: 0 16px; }
   .mobile-menu { display: grid; }
+  .header-search { flex: 1; }
+  .header-search input { width: 100%; }
   .main-content { min-height: calc(100vh - 64px); }
   .dashboard { width: calc(100% - 32px); padding-top: 24px; }
   .summary-grid { grid-template-columns: 1fr; }
