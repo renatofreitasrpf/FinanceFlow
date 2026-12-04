@@ -9,6 +9,7 @@ import Budgets from './pages/budgets'
 import SavingsGoals from './pages/savings-goals'
 import { getMonthKey } from './utils/dates'
 import type { Page } from './constants/routes'
+import { useOpenGraph } from './hooks/useOpenGraph'
 
 function App() {
   const [page, setPage] = useState<Page>('dashboard')
@@ -20,6 +21,8 @@ function App() {
     () => localStorage.getItem('financeflow.profile') ?? 'Renato Freitas',
   )
   const [searchRequest, setSearchRequest] = useState({ term: '', id: 0 })
+
+  useOpenGraph(page)
 
   function searchTransactions(term: string) {
     setSearchRequest((current) => ({ term, id: current.id + 1 }))
