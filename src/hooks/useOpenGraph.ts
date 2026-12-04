@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { buildPageMetadata, type PageMetadata } from '../constants/seo'
+import { buildPageMetadata, OG_IMAGE_ALT, type PageMetadata } from '../constants/seo'
 import type { Page } from '../constants/routes'
 
 function upsertMeta(
@@ -29,6 +29,7 @@ function applyMetadata({ title, description, type, url, image }: PageMetadata) {
   upsertMeta('property', 'og:type', type)
   upsertMeta('property', 'og:url', url)
   upsertMeta('property', 'og:image', image)
+  upsertMeta('property', 'og:image:alt', OG_IMAGE_ALT)
 }
 
 export function useOpenGraph(page: Page) {
