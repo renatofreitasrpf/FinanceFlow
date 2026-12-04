@@ -5,6 +5,8 @@ import type { Page } from './routes'
 
 export const SITE_URL = ''
 
+export const OG_IMAGE_ALT = 'Painel do FinanceFlow com saldo, receitas, despesas e fluxo financeiro'
+
 export type OpenGraphType = 'website' | 'article'
 
 export type PageMetadata = {
