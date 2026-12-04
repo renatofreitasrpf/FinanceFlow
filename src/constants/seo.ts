@@ -22,7 +22,7 @@ type PageSeo = Omit<PageMetadata, 'url' | 'image'> & { path: string }
 export const pageSeo: Record<Page, PageSeo> = {
   dashboard: {
     title: 'FinanceFlow - Visao geral',
-    description: 'FinanceFlow é uma aplicação web de gestão financeira pessoal que permite organizar transações, acompanhar despesas, gerenciar categorias e visualizar informações financeiras em uma interface moderna e intuitiva.',
+    description: 'Acompanhe saldo, receitas, despesas e o fluxo financeiro do mes em um unico painel.',
     type: 'website',
     path: '',
   },
