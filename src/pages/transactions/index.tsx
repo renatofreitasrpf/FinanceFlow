@@ -11,6 +11,7 @@ import { TransactionFilters } from './components/transactionFilters'
 import { TransactionList } from './components/transactionList'
 import { useRecurringTransactions } from '../../hooks/useRecurringTransactions'
 import type { RecurrenceFrequency } from '../../types/recurringTransaction'
+import { reaisToCents } from '../../utils/currency'
 
 
 export default function Transactions({
@@ -123,7 +124,7 @@ export default function Transactions({
           category: item.category,
           date: item.date,
           account: item.account,
-          amount: item.amount,
+          amount: reaisToCents(item.amount),
           type: item.type,
         }))
       } catch {
