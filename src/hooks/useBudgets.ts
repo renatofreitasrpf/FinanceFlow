@@ -9,12 +9,25 @@ import type { Budget } from '../types/budget'
 const STORAGE_KEY = 'financeflow.budgets'
 
 export function useBudgets() {
-  const [budgets, setBudgets] = useState<Budget[]>(() =>
-    loadFromStorage(STORAGE_KEY, initialBudgets),
-  )
+  const [budgets, setBudgets] = useState<Budget[]>(() => {
+    const stored = loadFromStorage<unknown>(STORAGE_KEY, null)
+    if (stored === null) return initialBudgets
+
+    const migrationKey = `${STORAGE_KEY}.cents-v1`
+    const alreadyMigrated = localStorage.getItem(migrationKey) === 'true'
+    if (!Array.isArray(stored)) return initialBudgets
+
+    return stored.map((item) => {
+      const budget = item as Budget
+      return alreadyMigrated
+        ? budget
+        : { ...budget, limit: Math.round(budget.limit * 100) }
+    })
+  })
 
   useEffect(() => {
     saveToStorage(STORAGE_KEY, budgets)
+    localStorage.setItem(`${STORAGE_KEY}.cents-v1`, 'true')
   }, [budgets])
 
   function addBudget(budget: Omit<Budget, 'id'>) {
