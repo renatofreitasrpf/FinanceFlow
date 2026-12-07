@@ -5,6 +5,7 @@ import { useAccounts } from '../../../hooks/useAccounts'
 import { Modal } from '../../../components/ui/modal'
 import { Button } from '../../../components/ui/botoes'
 import type { RecurrenceFrequency } from '../../../types/recurringTransaction'
+import { centsToInput, parseCurrencyToCents } from '../../../utils/currency'
 
 type TransactionFormProps = {
   transaction?: Transaction | null
@@ -43,7 +44,7 @@ export function TransactionForm({ transaction, onSave, onClose }: TransactionFor
     setCategory(transaction.category)
     setDate(transaction.date)
     setAccount(transaction.account)
-    setAmount(String(transaction.amount))
+    setAmount(centsToInput(transaction.amount))
     setType(transaction.type)
     setIsRecurring(false)
     setFrequency('monthly')
@@ -51,7 +52,7 @@ export function TransactionForm({ transaction, onSave, onClose }: TransactionFor
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    const parsedAmount = Number(amount.replace(',', '.'))
+    const parsedAmount = parseCurrencyToCents(amount)
     if (!name.trim() || !date || !Number.isFinite(parsedAmount) || parsedAmount <= 0) return
 
     onSave({

@@ -12,9 +12,9 @@ import {
 } from './calculations'
 
 const transactions: Transaction[] = [
-  { id: '1', name: 'Salario', category: 'Renda', date: '2026-11-22', account: 'Conta corrente', amount: 5000, type: 'income' },
-  { id: '2', name: 'Mercado', category: 'Alimentacao', date: '2026-11-24', account: 'Conta corrente', amount: 300, type: 'expense' },
-  { id: '3', name: 'Luz', category: 'Moradia', date: '2026-11-20', account: 'Conta corrente', amount: 200, type: 'expense' },
+  { id: '1', name: 'Salario', category: 'Renda', date: '2026-11-22', account: 'Conta corrente', amount: 500000, type: 'income' },
+  { id: '2', name: 'Mercado', category: 'Alimentacao', date: '2026-11-24', account: 'Conta corrente', amount: 30000, type: 'expense' },
+  { id: '3', name: 'Luz', category: 'Moradia', date: '2026-11-20', account: 'Conta corrente', amount: 20000, type: 'expense' },
 ]
 
 describe('calculateBudgetProgress', () => {
@@ -22,7 +22,7 @@ describe('calculateBudgetProgress', () => {
     id: 'budget-1',
     category: 'Alimentacao',
     month: '2026-11',
-    limit: 500,
+    limit: 50000,
   }
 
   it('soma apenas despesas da categoria e do mes do orcamento', () => {
@@ -34,7 +34,7 @@ describe('calculateBudgetProgress', () => {
         category: 'Alimentacao',
         date: '2026-10-24',
         account: 'Conta corrente',
-        amount: 100,
+        amount: 10000,
         type: 'expense',
       },
       {
@@ -43,25 +43,25 @@ describe('calculateBudgetProgress', () => {
         category: 'Alimentacao',
         date: '2026-11-25',
         account: 'Conta corrente',
-        amount: 900,
+        amount: 90000,
         type: 'income',
       },
     ])
 
     expect(progress).toEqual({
-      spent: 300,
-      limit: 500,
-      remaining: 200,
+      spent: 30000,
+      limit: 50000,
+      remaining: 20000,
       percentageUsed: 60,
       isExceeded: false,
     })
   })
 
   it('retorna percentual acima de 100 e saldo negativo quando excede o limite', () => {
-    expect(calculateBudgetProgress({ ...budget, limit: 250 }, transactions)).toEqual({
-      spent: 300,
-      limit: 250,
-      remaining: -50,
+    expect(calculateBudgetProgress({ ...budget, limit: 25000 }, transactions)).toEqual({
+      spent: 30000,
+      limit: 25000,
+      remaining: -5000,
       percentageUsed: 120,
       isExceeded: true,
     })
@@ -70,8 +70,8 @@ describe('calculateBudgetProgress', () => {
   it('retorna progresso zerado sem despesas correspondentes', () => {
     expect(calculateBudgetProgress(budget, [])).toEqual({
       spent: 0,
-      limit: 500,
-      remaining: 500,
+      limit: 50000,
+      remaining: 50000,
       percentageUsed: 0,
       isExceeded: false,
     })
@@ -82,14 +82,14 @@ describe('calculateSavingsGoalProgress', () => {
   const goal: SavingsGoal = {
     id: 'goal-1',
     name: 'Viagem',
-    targetAmount: 1000,
-    currentAmount: 300,
+    targetAmount: 100000,
+    currentAmount: 30000,
     targetDate: '2027-05-01',
   }
 
   it('calcula o valor restante e o percentual acumulado', () => {
     expect(calculateSavingsGoalProgress(goal)).toEqual({
-      remaining: 700,
+      remaining: 70000,
       percentageComplete: 30,
       progressPercentage: 30,
       isComplete: false,
@@ -98,7 +98,7 @@ describe('calculateSavingsGoalProgress', () => {
 
   it('marca metas atingidas e limita a barra a 100 por cento', () => {
     expect(
-      calculateSavingsGoalProgress({ ...goal, currentAmount: 1200 }),
+      calculateSavingsGoalProgress({ ...goal, currentAmount: 120000 }),
     ).toEqual({
       remaining: 0,
       percentageComplete: 120,
@@ -122,9 +122,9 @@ describe('calculateSavingsGoalProgress', () => {
 describe('calculateTotals', () => {
   it('separa receitas, despesas e calcula o saldo', () => {
     expect(calculateTotals(transactions)).toEqual({
-      income: 5000,
-      expenses: 500,
-      balance: 4500,
+      income: 500000,
+      expenses: 50000,
+      balance: 450000,
     })
   })
 
@@ -140,9 +140,9 @@ describe('calculateTotals', () => {
 describe('calculateCategoryTotals', () => {
   it('agrupa transacoes por categoria e ordena pelo maior valor', () => {
     expect(calculateCategoryTotals(transactions)).toEqual([
-      { name: 'Renda', count: 1, amount: 5000 },
-      { name: 'Alimentacao', count: 1, amount: 300 },
-      { name: 'Moradia', count: 1, amount: 200 },
+      { name: 'Renda', count: 1, amount: 500000 },
+      { name: 'Alimentacao', count: 1, amount: 30000 },
+      { name: 'Moradia', count: 1, amount: 20000 },
     ])
   })
 })
@@ -160,7 +160,7 @@ describe('filterTransactionsByMonth', () => {
 
 describe('calculateAccountBalance', () => {
   it('soma receitas e subtrai despesas da conta selecionada', () => {
-    expect(calculateAccountBalance('Conta corrente', transactions)).toBe(4500)
+    expect(calculateAccountBalance('Conta corrente', transactions)).toBe(450000)
     expect(calculateAccountBalance('Conta inexistente', transactions)).toBe(0)
   })
 })

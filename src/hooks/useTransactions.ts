@@ -6,12 +6,25 @@ import type { Transaction } from '../types/transaction'
 const STORAGE_KEY = 'financeflow.transactions'
 
 export function useTransactions() {
-  const [transactions, setTransactions] = useState<Transaction[]>(() =>
-    loadFromStorage(STORAGE_KEY, initialTransactions),
-  )
+  const [transactions, setTransactions] = useState<Transaction[]>(() => {
+    const stored = loadFromStorage<unknown>(STORAGE_KEY, null)
+    if (stored === null) return initialTransactions
+
+    const migrationKey = `${STORAGE_KEY}.cents-v1`
+    const alreadyMigrated = localStorage.getItem(migrationKey) === 'true'
+    if (!Array.isArray(stored)) return initialTransactions
+
+    return stored.map((item) => {
+      const transaction = item as Transaction
+      return alreadyMigrated
+        ? transaction
+        : { ...transaction, amount: Math.round(transaction.amount * 100) }
+    })
+  })
 
   useEffect(() => {
     saveToStorage(STORAGE_KEY, transactions)
+    localStorage.setItem(`${STORAGE_KEY}.cents-v1`, 'true')
   }, [transactions])
 
   function addTransaction(transaction: Omit<Transaction, 'id'>) {

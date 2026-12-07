@@ -5,7 +5,7 @@ import { Input } from '../../components/ui/inputs'
 import { Modal } from '../../components/ui/modal'
 import { useSavingsGoals } from '../../hooks/useSavingsGoals'
 import type { SavingsGoal } from '../../types/savingsGoal'
-import { formatCurrency } from '../../utils/currency'
+import { centsToInput, formatCurrency, parseCurrencyToCents } from '../../utils/currency'
 import { calculateSavingsGoalProgress } from '../../utils/calculations'
 
 function formatTargetDate(date: string) {
@@ -37,8 +37,8 @@ export default function SavingsGoals() {
   function openEditGoal(goal: SavingsGoal) {
     setEditing(goal)
     setName(goal.name)
-    setTargetAmount(String(goal.targetAmount))
-    setCurrentAmount(String(goal.currentAmount))
+    setTargetAmount(centsToInput(goal.targetAmount))
+    setCurrentAmount(centsToInput(goal.currentAmount))
     setTargetDate(goal.targetDate)
     setError('')
     setIsFormOpen(true)
@@ -47,8 +47,8 @@ export default function SavingsGoals() {
   function saveGoal(event: FormEvent) {
     event.preventDefault()
     const normalizedName = name.trim()
-    const parsedTargetAmount = Number(targetAmount)
-    const parsedCurrentAmount = Number(currentAmount)
+    const parsedTargetAmount = parseCurrencyToCents(targetAmount)
+    const parsedCurrentAmount = parseCurrencyToCents(currentAmount)
 
     if (!normalizedName) {
       setError('Informe o nome da meta.')

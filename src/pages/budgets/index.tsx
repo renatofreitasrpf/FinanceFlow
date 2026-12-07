@@ -9,7 +9,7 @@ import { useCategories } from '../../hooks/useCategories'
 import { useTransactions } from '../../hooks/useTransactions'
 import type { Budget } from '../../types/budget'
 import { calculateBudgetProgress } from '../../utils/calculations'
-import { formatCurrency } from '../../utils/currency'
+import { centsToInput, formatCurrency, parseCurrencyToCents } from '../../utils/currency'
 import { getMonthKey } from '../../utils/dates'
 
 function formatMonth(month: string) {
@@ -47,14 +47,14 @@ export default function Budgets() {
     setEditing(budget)
     setCategory(budget.category)
     setMonth(budget.month)
-    setLimit(String(budget.limit))
+    setLimit(centsToInput(budget.limit))
     setError('')
     setIsFormOpen(true)
   }
 
   function saveBudget(event: FormEvent) {
     event.preventDefault()
-    const parsedLimit = Number(limit)
+    const parsedLimit = parseCurrencyToCents(limit)
 
     if (
       !category ||
