@@ -7,7 +7,7 @@ const recurringTransaction: RecurringTransaction = {
   name: 'Salario',
   category: 'Renda',
   account: 'Conta corrente',
-  amount: 5000,
+  amount: 500000,
   type: 'income',
   startDate: '2026-11-01',
   frequency: 'weekly',
