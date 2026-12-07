@@ -30,7 +30,7 @@ export default function Reports({
   function exportCsv() {
     const header = 'Categoria,Quantidade,Valor,Percentual\n'
     const rows = categories.map((category) =>
-      `${category.name},${category.count},${category.amount.toFixed(2).replace('.', ',')},${category.value}%`,
+      `${category.name},${category.count},${(category.amount / 100).toFixed(2).replace('.', ',')},${category.value}%`,
     )
     const blob = new Blob([header + rows.join('\n')], { type: 'text/csv;charset=utf-8' })
     const url = URL.createObjectURL(blob)
